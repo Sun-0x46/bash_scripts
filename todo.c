@@ -1,6 +1,3 @@
-/* todo - tiny to-do list in C. Help: todo man
- * Build: cc -O2 -Wall -Wextra -o todo todo.c
- */
 #define _POSIX_C_SOURCE 200809L
 #include <ctype.h>
 #include <stdio.h>
@@ -15,12 +12,14 @@ static const char *path;
 static char **t;          /* task lines, each "0|text" or "1|text" */
 static size_t nt;
 
+
 static void die(const char *msg, const char *arg)
 {
     fflush(stdout);
     fprintf(stderr, "%s%s%s%s\n", R, msg, arg ? arg : "", N);
     exit(1);
 }
+
 
 static void *xrealloc(void *p, size_t n)
 {
@@ -29,12 +28,14 @@ static void *xrealloc(void *p, size_t n)
     return p;
 }
 
+
 static char *xstrdup(const char *s)
 {
     char *p = strdup(s);
     if (!p) die("Out of memory", NULL);
     return p;
 }
+
 
 static void push(char ***arr, size_t *n, size_t *cap, char *s)
 {
@@ -45,11 +46,12 @@ static void push(char ***arr, size_t *n, size_t *cap, char *s)
     (*arr)[(*n)++] = s;
 }
 
-/* text part of a stored line ("0|text") */
+
 static const char *body(const char *line)
 {
     return strlen(line) >= 2 ? line + 2 : "";
 }
+
 
 static void load(void)
 {
@@ -71,6 +73,7 @@ static void load(void)
     fclose(fp);
 }
 
+
 static void save(void)
 {
     FILE *fp = fopen(path, "w");
@@ -84,7 +87,7 @@ static void save(void)
     if (fclose(fp) != 0) die("Cannot save ", path);
 }
 
-/* parse 1-9 digits, first one non-zero; advances *s */
+
 static int number(const char **s, unsigned long *v)
 {
     const char *p = *s;
@@ -102,7 +105,7 @@ static int number(const char **s, unsigned long *v)
     return 1;
 }
 
-/* mark tasks named by args like: 2 4,6 8-10. Returns calloc'ed flags[nt]. */
+
 static unsigned char *pick(int argc, char **argv)
 {
     unsigned char *sel = calloc(nt ? nt : 1, 1);
@@ -131,6 +134,7 @@ static unsigned char *pick(int argc, char **argv)
     return sel;
 }
 
+
 static void list(void)
 {
     size_t i, done = 0;
@@ -149,6 +153,7 @@ static void list(void)
     }
     printf("%s%zu done%s | %s%zu left%s\n", G, done, N, Y, nt - done, N);
 }
+
 
 static void add(int argc, char **argv)
 {
@@ -185,6 +190,7 @@ static void add(int argc, char **argv)
     free(all);
 }
 
+
 static void toggle(int argc, char **argv)
 {
     size_t i;
@@ -211,6 +217,7 @@ static void toggle(int argc, char **argv)
     free(sel);
 }
 
+
 static void removal(int argc, char **argv)
 {
     size_t i, k = 0;
@@ -230,6 +237,7 @@ static void removal(int argc, char **argv)
     free(sel);
 }
 
+
 static void usage(FILE *out)
 {
     fprintf(out,
@@ -241,6 +249,7 @@ static void usage(FILE *out)
         "  %sman%s                     full manual\n",
         H, M, N, B, N, G, N, Y, N, R, N, C, N);
 }
+
 
 static void manual(void)
 {
@@ -272,6 +281,7 @@ static void manual(void)
         B, N, B, N, G, N, Y, N, R, N, C, N,
         H, N, H, N, H, N, H, N);
 }
+
 
 int main(int argc, char **argv)
 {
